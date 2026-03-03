@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    /* Use normal document flow so header and three-column layout behave correctly */
+    display: block;
+    padding-top: 20px;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    margin: 40px auto; /* keep auth boxes centered horizontally with top spacing */
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 28px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.5);
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #764ba2;
+}
+
+p {
+    margin-bottom: 15px;
+    text-align: center;
+    color: #666;
+    line-height: 1.6;
+}
+
+.error {
+    color: #d32f2f;
+    background-color: #ffebee;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #d32f2f;
+}
+
+.success {
+    color: #388e3c;
+    background-color: #e8f5e9;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    border-left: 4px solid #388e3c;
+}
+
+.btn-logout {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #d32f2f;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: background 0.3s;
+}
+
+.btn-google {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #4285f4;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background 0.3s;
+}
+
+.btn-google:hover {
+    background: #357ae8;
+}
+
+/* Facebook-like layout styles */
+.fb-header {
+    background: #fff;
+    border-bottom: 1px solid #e6e6e6;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+}
+.fb-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 16px;
+}
+.fb-header .brand {
+    font-weight: 700;
+    color: #1877f2;
+    font-size: 20px;
+}
+.fb-header .search input {
+    padding: 8px 12px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    width: 320px;
+}
+.fb-header .nav-actions {
+    margin-left: auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.fb-container {
+    max-width: 1100px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: 240px 1fr 280px;
+    gap: 20px;
+}
+.left, .right { }
+.profile-card {
+    background: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.profile-card .avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #667eea;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 24px;
+}
+.menu { list-style:none; padding:0; margin-top:12px }
+.menu li { padding:10px 0; color:#444 }
+
+.main { }
+.composer { background:#fff; padding:12px; border-radius:8px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.03) }
+.composer textarea { width:100%; min-height:60px; border:1px solid #eee; padding:10px; border-radius:6px }
+.composer-actions { text-align:right; margin-top:8px }
+.composer-actions button { background:#1877f2; color:#fff; padding:8px 14px; border-radius:6px; border:none }
+
+.feed .post { background:#fff; padding:14px; border-radius:8px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.03) }
+.post-header { display:flex; gap:12px; align-items:center; margin-bottom:8px }
+.post-avatar { width:44px; height:44px; border-radius:50%; background:#667eea; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700 }
+.post-author { font-weight:700 }
+.post-time { color:#777; font-size:12px }
+.post-body { margin:8px 0 }
+.post-actions { color:#1877f2; font-weight:600 }
+
+.right .suggestions { background:#fff; padding:12px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.03) }
+.right .suggestions h4 { margin:0 0 8px 0 }
+
+.fb-footer { text-align:center; color:#777; padding:18px 0 }
+
+@media (max-width: 900px) {
+    .fb-container { grid-template-columns: 1fr; padding: 0 12px }
+    .fb-header .search input { width: 160px }
+    .fb-header-inner { gap:8px }
+}
+
+.btn-logout:hover {
+    background: #c62828;
+}
